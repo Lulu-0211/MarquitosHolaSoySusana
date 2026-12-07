@@ -111,12 +111,12 @@ public class RobotContainer extends CommandOpMode {
         //----------------------------/Servo FLOWER/----------------------
         new Trigger(() ->
                 driverController.getButton(GamepadKeys.Button.DPAD_DOWN)
-        ).whenActive(new IntakeServoCommand(intakeServoSubsystem, driverController)
+        ).whileActiveContinuous(new IntakeServoCommand(intakeServoSubsystem, driverController)
         );
 
         new Trigger(() ->
                 driverController.getButton(GamepadKeys.Button.DPAD_UP)
-        ).whenActive(new IntakeServoCommand(intakeServoSubsystem, driverController)
+        ).whileActiveContinuous(new IntakeServoCommand(intakeServoSubsystem, driverController)
         );
     }
 
@@ -131,9 +131,7 @@ public class RobotContainer extends CommandOpMode {
         telemetry.addData("Heading", configureIMU.getHeading(AngleUnit.DEGREES));
         telemetry.addData("RX", chasisSusbystem.getOutPID());
         telemetry.addData("Shooter RPM", shooterSubsystem.getVelocity());
-        telemetry.addData("Puerto del servo", intakeServoSubsystem.getPort());
         telemetry.addData("Posición del servo Izquierdo", intakeServoSubsystem.getPositionLeft());
-        telemetry.addData("Posición del servo Derecho", intakeServoSubsystem.getPositionRight());
 
         follower.update();
         Drawing.drawRobot(follower.pose());

@@ -1,18 +1,24 @@
 {
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
   "startPoint": {
     "x": 60.25,
     "y": 9.4,
     "heading": "linear",
     "locked": false,
     "startDeg": 90,
-    "endDeg": 90
+    "endDeg": -90
   },
   "lines": [
     {
       "id": "mwoiyqam-muw9a9",
       "name": "",
       "endPoint": {
-        "x": 12.864012848951987,
+        "x": 25.25161226463126,
         "y": 48.502573079123955,
         "heading": "linear",
         "startDeg": 90,
@@ -31,14 +37,32 @@
       "maxSpeed": 35
     },
     {
-      "id": "mwy7y8vi-a5nhx2",
+      "id": "mxcedw8x-ksllzf",
       "name": "",
       "endPoint": {
-        "x": 60.25,
-        "y": 9.4,
+        "x": 15.215094339622643,
+        "y": 48.502573079123955,
         "heading": "linear",
         "startDeg": 180,
-        "endDeg": 90
+        "endDeg": 180
+      },
+      "controlPoints": [],
+      "color": "#8D898C",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "mxcecwn6-bhy5c6",
+      "name": "",
+      "endPoint": {
+        "x": 40.473829396495915,
+        "y": 25.71915261749778,
+        "heading": "linear",
+        "startDeg": 180,
+        "endDeg": 50
       },
       "controlPoints": [],
       "color": "#C9688A",
@@ -46,7 +70,8 @@
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
+      "waitAfterName": "",
+      "hidden": false
     },
     {
       "id": "mwy80oo2-b7gcpv",
@@ -65,7 +90,8 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "maxSpeed": 35
+      "maxSpeed": 35,
+      "hidden": false
     },
     {
       "id": "line-mwy87tsy-sfqw5d",
@@ -80,20 +106,9 @@
       },
       "controlPoints": [],
       "color": "#DDDAC7",
-      "locked": false
-    },
-    {
-      "id": "mwy8bp6i-o50v4o",
-      "name": "",
-      "endPoint": {
-        "x": 25.25161226463126,
-        "y": 48.502573079123955,
-        "heading": "constant",
-        "degrees": -90
-      },
-      "controlPoints": [],
-      "color": "#ABA5A8",
+      "locked": false,
       "eventMarkers": [],
+      "hidden": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
@@ -108,9 +123,104 @@
         "heading": "constant",
         "degrees": -90
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 33.966037735849056,
+          "y": 59.88679245283019
+        }
+      ],
       "color": "#8BA976",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "wait",
+      "id": "mvooe4m1-aa8e2c",
+      "name": "Shoot (1)",
+      "durationMs": 2500,
+      "locked": false,
+      "_linkedName": "Shoot"
+    },
+    {
+      "kind": "path",
+      "lineId": "mwoiyqam-muw9a9"
+    },
+    {
+      "kind": "path",
+      "lineId": "mxcedw8x-ksllzf"
+    },
+    {
+      "kind": "rotate",
+      "id": "mwr90pkq-q1p7jv",
+      "name": "",
+      "degrees": 180,
       "locked": false
+    },
+    {
+      "kind": "wait",
+      "id": "mvooev55-wavqpm",
+      "name": "Intake",
+      "durationMs": 2500,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "mxcecwn6-bhy5c6"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxcef9zg-14zel3",
+      "name": "",
+      "degrees": 50,
+      "locked": false
+    },
+    {
+      "kind": "wait",
+      "id": "mwy805pw-6bc0vf",
+      "name": "Camera Wait",
+      "durationMs": 7000,
+      "locked": false
+    },
+    {
+      "kind": "wait",
+      "id": "mwy80l17-mfc40d",
+      "name": "Shoot (2)",
+      "durationMs": 2500,
+      "locked": false,
+      "_linkedName": "Shoot"
+    },
+    {
+      "kind": "path",
+      "lineId": "mwy80oo2-b7gcpv"
+    },
+    {
+      "kind": "rotate",
+      "id": "mwy87vyb-rwkvbr",
+      "name": "",
+      "degrees": -90,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mwy87tsy-sfqw5d"
+    },
+    {
+      "kind": "wait",
+      "id": "mwy89sdv-cwp9fv",
+      "name": "",
+      "durationMs": 1500,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mwy8bypa-4eoh2a"
     }
   ],
   "shapes": [
@@ -163,81 +273,6 @@
       "color": "#3f3f3f",
       "fillColor": "#fca5a5",
       "type": "obstacle"
-    }
-  ],
-  "sequence": [
-    {
-      "kind": "wait",
-      "id": "mvooe4m1-aa8e2c",
-      "name": "Shoot",
-      "durationMs": 2500,
-      "locked": false
-    },
-    {
-      "kind": "path",
-      "lineId": "mwoiyqam-muw9a9"
-    },
-    {
-      "kind": "rotate",
-      "id": "mwr90pkq-q1p7jv",
-      "name": "",
-      "degrees": 180,
-      "locked": false
-    },
-    {
-      "kind": "wait",
-      "id": "mvooev55-wavqpm",
-      "name": "Intake",
-      "durationMs": 2500,
-      "locked": false
-    },
-    {
-      "kind": "path",
-      "lineId": "mwy7y8vi-a5nhx2"
-    },
-    {
-      "kind": "wait",
-      "id": "mwy805pw-6bc0vf",
-      "name": "Camera Wait",
-      "durationMs": 7000,
-      "locked": false
-    },
-    {
-      "kind": "wait",
-      "id": "mwy80l17-mfc40d",
-      "name": "Shoot",
-      "durationMs": 2500,
-      "locked": false
-    },
-    {
-      "kind": "path",
-      "lineId": "mwy80oo2-b7gcpv"
-    },
-    {
-      "kind": "rotate",
-      "id": "mwy87vyb-rwkvbr",
-      "name": "",
-      "degrees": -90,
-      "locked": false
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mwy87tsy-sfqw5d"
-    },
-    {
-      "kind": "wait",
-      "id": "mwy89sdv-cwp9fv",
-      "name": "",
-      "durationMs": 1500,
-      "locked": false
-    },
-    {
-      "kind": "path",
-      "lineId": "mwy8bp6i-o50v4o"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mwy8bypa-4eoh2a"
     }
   ],
   "extraData": {}

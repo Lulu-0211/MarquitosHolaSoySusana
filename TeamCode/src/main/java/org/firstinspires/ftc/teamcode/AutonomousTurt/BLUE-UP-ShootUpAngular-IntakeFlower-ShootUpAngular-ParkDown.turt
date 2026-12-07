@@ -1,49 +1,71 @@
 {
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
   "startPoint": {
     "x": 37,
     "y": 134.6,
-    "heading": "constant",
-    "degrees": 0,
-    "locked": false
+    "heading": "linear",
+    "locked": false,
+    "startDeg": -90,
+    "endDeg": -60
   },
   "lines": [
     {
       "id": "line-mwzoky4y-uq0pmq",
       "name": "",
       "endPoint": {
-        "x": 48.4,
-        "y": 115.08247911802533,
-        "heading": "constant",
-        "degrees": -90
+        "x": 44.867924528301884,
+        "y": 116.16927157085551,
+        "heading": "linear",
+        "degrees": -90,
+        "startDeg": -90,
+        "endDeg": -60
       },
       "controlPoints": [
         {
           "x": 37,
-          "y": 111.14704156418162
+          "y": 119.84138118682313
         }
       ],
       "color": "#8D98BB",
-      "locked": false
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "maxSpeed": 31
     },
     {
       "id": "line-mwzon92j-cjh9s9",
       "name": "",
       "endPoint": {
-        "x": 48.4,
-        "y": 129.2629140376687,
+        "x": 48.5,
+        "y": 128.17612158483854,
         "heading": "constant",
         "degrees": 90
       },
       "controlPoints": [],
       "color": "#56589C",
-      "locked": false
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
     },
     {
       "id": "mwzoq472-jw0th9",
       "name": "",
       "endPoint": {
-        "x": 48.4,
-        "y": 115.08247911802533,
+        "x": 44.867924528301884,
+        "y": 116.16927157085551,
         "heading": "constant",
         "degrees": 90
       },
@@ -53,16 +75,17 @@
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
+      "waitAfterName": "",
+      "hidden": false
     },
     {
       "id": "mwzosfav-9eoc5c",
       "name": "",
       "endPoint": {
-        "x": 10,
+        "x": 12.716981132075471,
         "y": 92,
         "heading": "constant",
-        "degrees": -90
+        "degrees": -60
       },
       "controlPoints": [],
       "color": "#B965CD",
@@ -70,59 +93,8 @@
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
-    }
-  ],
-  "shapes": [
-    {
-      "id": "biobuzz-hive-red",
-      "name": "HiveRedSide",
-      "vertices": [
-        {
-          "x": 46.5,
-          "y": 92
-        },
-        {
-          "x": 46.5,
-          "y": 52
-        },
-        {
-          "x": 49,
-          "y": 52
-        },
-        {
-          "x": 49,
-          "y": 92
-        }
-      ],
-      "color": "#3f3f3f",
-      "fillColor": "#fca5a5",
-      "type": "obstacle"
-    },
-    {
-      "id": "biobuzz-hive-blue",
-      "name": "HiveBlueSide",
-      "vertices": [
-        {
-          "x": 95,
-          "y": 92
-        },
-        {
-          "x": 95,
-          "y": 52
-        },
-        {
-          "x": 97.5,
-          "y": 52
-        },
-        {
-          "x": 97.5,
-          "y": 92
-        }
-      ],
-      "color": "#3f3f3f",
-      "fillColor": "#fca5a5",
-      "type": "obstacle"
+      "waitAfterName": "",
+      "hidden": false
     }
   ],
   "sequence": [
@@ -181,15 +153,60 @@
       "locked": false
     },
     {
-      "kind": "rotate",
-      "id": "mwzosugr-9a311j",
-      "name": "",
-      "degrees": -90,
-      "locked": false
-    },
-    {
       "kind": "path",
       "lineId": "mwzosfav-9eoc5c"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
     }
   ],
   "extraData": {}

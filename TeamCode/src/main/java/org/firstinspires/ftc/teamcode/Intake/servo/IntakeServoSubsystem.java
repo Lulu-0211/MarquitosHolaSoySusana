@@ -2,38 +2,32 @@ package org.firstinspires.ftc.teamcode.Intake.servo;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
+import com.seattlesolvers.solverslib.hardware.motors.CRServo;
+import com.seattlesolvers.solverslib.hardware.motors.CRServoEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoExGroup;
 
 public class IntakeServoSubsystem extends SubsystemBase {
-    private ServoEx servoLeft;
-    private ServoEx servoRight;
-    private ServoExGroup ServoGroup;
+    private CRServoEx servoLeft;
+    private CRServoEx servoRight;
     public IntakeServoSubsystem(HardwareMap hwMap){
-        servoLeft = new ServoEx(hwMap, "ServoLeft");
-        servoRight = new ServoEx(hwMap, "ServoRight");
+        servoLeft = new CRServoEx(hwMap, "ServoLeft");
+        servoRight = new CRServoEx(hwMap, "ServoRight");
 
         servoRight.setInverted(true);
-        ServoGroup = new ServoExGroup(servoLeft, servoRight);
-        ServoGroup.set(0.6);
     }
 
     public void start(){
-        ServoGroup.set(0.125);
+        servoLeft.set(1);
+        servoRight.set(1);
     }
     public void stop(){
-        ServoGroup.set(0.6);
+        servoLeft.set(0);
+        servoRight.set(0);
     }
-    public double getPositionLeft(){
-        return servoLeft.getRawPosition();
-    }
-
-    public double getPositionRight(){
-        return servoRight.getRawPosition();
-    }
-    public double getPort(){
-        return servoLeft.getPortNumber();
-    }
+//    public double getPositionLeft(){
+//        return servoLeft.getCurrentPosition();
+//    }
 
     @Override
     public void periodic() {

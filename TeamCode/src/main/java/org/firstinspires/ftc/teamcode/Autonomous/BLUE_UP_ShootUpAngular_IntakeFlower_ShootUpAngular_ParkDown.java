@@ -8,7 +8,7 @@
  *  Changes will be overwritten when regenerated.                *
  * ============================================================= */
 
-package org.firstinspires.ftc.teamcode.Autonomous;
+package org.firstinspires.ftc.teamcode.Commands.AutoCommands;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
@@ -23,20 +23,14 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.seattlesolvers.solverslib.command.CommandScheduler;
-
-import org.firstinspires.ftc.teamcode.Camera.CamaraSubsystem;
-import org.firstinspires.ftc.teamcode.Intake.IntakeAutonomousCommand;
-import org.firstinspires.ftc.teamcode.Intake.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.Intake.servo.IntakeServoSubsystem;
-import org.firstinspires.ftc.teamcode.Shooter.ShooterAutonomousCommand;
-import org.firstinspires.ftc.teamcode.Shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+@Disabled
 @Autonomous(
-  name = "Segundo Tip Angular, Con Espera",
+  name = "BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown",
   group = "Autonomous"
 )
 @Configurable // Panels
@@ -50,22 +44,9 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
   private int pathState; // Current autonomous path state (state machine)
   private ElapsedTime pathTimer; // Timer for path state machine
   private Paths paths; // Paths defined in the Paths class
-  ShooterSubsystem shooterSubsystem;
-  IntakeSubsystem intakeSubsystem;
-  ShooterAutonomousCommand shooterAutonomousCommand;
-  IntakeAutonomousCommand intakeAutonomousCommand;
-  IntakeServoSubsystem intakeServoSubsystem;
-  CamaraSubsystem camaraSubsystem;
 
   @Override
   public void init() {
-    CommandScheduler.getInstance().reset();
-    shooterSubsystem = new ShooterSubsystem(hardwareMap);
-    intakeSubsystem = new IntakeSubsystem(hardwareMap);
-    intakeServoSubsystem = new IntakeServoSubsystem(hardwareMap);
-    camaraSubsystem = new CamaraSubsystem(hardwareMap, telemetry);
-    shooterAutonomousCommand = new ShooterAutonomousCommand(shooterSubsystem, intakeSubsystem);
-    intakeAutonomousCommand = new IntakeAutonomousCommand(intakeSubsystem, shooterSubsystem);
     panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     // ...
     panelsTelemetry.debug("Status", "Initialized");
@@ -80,7 +61,6 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
 
   @Override
   public void loop() {
-    CommandScheduler.getInstance().run();
     follower.update(); // Update follower
     pathState = autonomousPathUpdate(); // Update autonomous state machine
 
@@ -101,26 +81,30 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
     public Path line4;
 
     public Paths(Follower follower) {
+      // Max speeds are set through Constants.foresightConfig (Pedro's "Modifying Constants").
+      // If the build fails with "cannot find symbol ... foresightConfig", your Constants class needs a public static ForesightConfig foresightConfig that your Follower is built from.
       line1 = curve(
         p.of(37.000, 134.600, 0.0),
-        p.of(37.000, 111.147, 0.0),
-        p.of(48.400, 115.082, 0.0)
-      ).constant(Math.toRadians(-90));
+        p.of(37.000, 119.841, 0.0),
+        p.of(44.868, 116.169, 0.0)
+      )
+        .linear(Math.toRadians(-90), Math.toRadians(-60))
+        .with(Constants.foresightConfig.maxVelocityConstraint.at(31.0));
 
       line2 = line(
-        p.of(48.400, 115.082, 0.0),
-        p.of(48.400, 129.263, 0.0)
+        p.of(44.868, 116.169, 0.0),
+        p.of(48.500, 128.176, 0.0)
       ).constant(Math.toRadians(90));
 
       line3 = line(
-        p.of(48.400, 129.263, 0.0),
-        p.of(48.400, 115.082, 0.0)
+        p.of(48.500, 128.176, 0.0),
+        p.of(44.868, 116.169, 0.0)
       ).constant(Math.toRadians(90));
 
       line4 = line(
-        p.of(48.400, 115.082, 0.0),
-        p.of(10.000, 92.000, 0.0)
-      ).constant(Math.toRadians(-90));
+        p.of(44.868, 116.169, 0.0),
+        p.of(12.717, 92.000, 0.0)
+      ).constant(Math.toRadians(-60));
     }
   }
 
@@ -156,64 +140,56 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
         setPathState(5);
         break;
       case 5:
-        if (pathTimer.milliseconds() > 5000) {
+        if (pathTimer.milliseconds() > 3000) {
           setPathState(6);
         }
         break;
       case 6:
+        follower.hold(follower.pose().withHeading(1.571));
+        follower.algorithm().reset();
         setPathState(7);
         break;
       case 7:
-        if (pathTimer.milliseconds() > 3000) {
-          setPathState(8);
-        }
-        break;
-      case 8:
-        follower.hold(follower.pose().withHeading(1.571));
-        follower.algorithm().reset();
-        setPathState(9);
-        break;
-      case 9:
         if (
           Math.abs(
             com.pedropathing.utils.Angle.error(follower.pose().heading(), 1.571)
           ) < 0.01
         ) {
+          setPathState(8);
+        }
+        break;
+      case 8:
+        follower.follow(paths.line2);
+        setPathState(9);
+        break;
+      case 9:
+        if (!follower.isBusy()) {
           setPathState(10);
         }
         break;
       case 10:
-        follower.follow(paths.line2);
         setPathState(11);
         break;
       case 11:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 3000) {
           setPathState(12);
         }
         break;
       case 12:
+        follower.follow(paths.line3);
         setPathState(13);
         break;
       case 13:
-        if (pathTimer.milliseconds() > 3000) {
+        if (!follower.isBusy()) {
           setPathState(14);
         }
         break;
       case 14:
-        follower.follow(paths.line3);
+        follower.hold(follower.pose().withHeading(-1.047));
+        follower.algorithm().reset();
         setPathState(15);
         break;
       case 15:
-        if (!follower.isBusy()) {
-          setPathState(16);
-        }
-        break;
-      case 16:
-        follower.hold(follower.pose().withHeading(-1.047));
-        follower.algorithm().reset();
-        setPathState(17);
-        break;
-      case 17:
         if (
           Math.abs(
             com.pedropathing.utils.Angle.error(
@@ -222,52 +198,27 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
             )
           ) < 0.01
         ) {
+          setPathState(16);
+        }
+        break;
+      case 16:
+        setPathState(17);
+        break;
+      case 17:
+        if (pathTimer.milliseconds() > 3000) {
           setPathState(18);
         }
         break;
       case 18:
+        follower.follow(paths.line4);
         setPathState(19);
         break;
       case 19:
-        if (pathTimer.milliseconds() > 5000) {
+        if (!follower.isBusy()) {
           setPathState(20);
         }
         break;
       case 20:
-        setPathState(21);
-        break;
-      case 21:
-        if (pathTimer.milliseconds() > 3000) {
-          setPathState(22);
-        }
-        break;
-      case 22:
-        follower.hold(follower.pose().withHeading(-1.571));
-        follower.algorithm().reset();
-        setPathState(23);
-        break;
-      case 23:
-        if (
-          Math.abs(
-            com.pedropathing.utils.Angle.error(
-              follower.pose().heading(),
-              -1.571
-            )
-          ) < 0.01
-        ) {
-          setPathState(24);
-        }
-        break;
-      case 24:
-        follower.follow(paths.line4);
-        setPathState(25);
-        break;
-      case 25:
-        if (!follower.isBusy()) {
-          setPathState(26);
-        }
-        break;
-      case 26:
         requestOpModeStop();
         pathState = -1;
         break;
